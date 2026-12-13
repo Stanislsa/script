@@ -1,0 +1,26 @@
+# Environment variables with secrets
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+
+# Playwright
+debug_preview.png
+error_screenshot.png
+
+# HTML files from inspection
+page_html.html
+filled_box_page.html
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
