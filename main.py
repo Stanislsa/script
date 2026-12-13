@@ -238,9 +238,9 @@ async def main():
     print(f"Generated message: {message}")
     print(f"Message length: {len(message)} characters")
     
-    # Add random delay for human-like timing (between 6h and 8h45)
+    # Add random delay for human-like timing (between 0h and 2h45)
     if not DRY_RUN:
-        delay_minutes = random.randint(360, 525)  # 6h (360min) to 8h45 (525min)
+        delay_minutes = random.randint(0, 165)  # 0h (0min) to 2h45 (165min)
         delay_seconds = delay_minutes * 60
         print(f"Adding random delay of {delay_minutes} minutes ({delay_seconds} seconds) for human-like timing...")
         await asyncio.sleep(delay_seconds)

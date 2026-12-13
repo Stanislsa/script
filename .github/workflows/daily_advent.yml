@@ -2,8 +2,8 @@ name: Daily Advent Calendar Message
 
 on:
   schedule:
-    # Run every day at 00:00 UTC (message will be sent between 06:00-08:45 UTC after random delay)
-    - cron: '0 0 * * *'
+    # Run every day at 03:00 UTC (06:00 Madagascar) - message will be sent between 06:00-08:45 Madagascar after random delay
+    - cron: '0 3 * * *'
   workflow_dispatch:
     # Allow manual trigger from GitHub Actions UI
 

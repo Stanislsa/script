@@ -72,7 +72,7 @@ Application Python complète qui génère un message quotidien personnalisé via
 2. Cliquez sur **Settings** > **Secrets and variables** > **Actions**
 3. Cliquez sur **New repository secret** et ajoutez les secrets suivants :
 
-**Note sur le timing :** Le workflow se déclenche à 00h00 UTC et ajoute un délai aléatoire (6h à 8h45), donc le message est envoyé entre 06h00 et 08h45 UTC (10h00-12h45 Maurice).
+**Note sur le timing :** Le workflow se déclenche à 03h00 UTC (06h00 Madagascar) et ajoute un délai aléatoire (0h à 2h45), donc le message est envoyé entre 06h00 et 08h45 Madagascar.
 
    | Secret | Description | Exemple |
    |--------|-------------|---------|
