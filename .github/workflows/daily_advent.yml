@@ -17,6 +17,9 @@ on:
         default: morning
         required: true
 
+permissions:
+  contents: write
+
 jobs:
   send-message:
     runs-on: ubuntu-latest
