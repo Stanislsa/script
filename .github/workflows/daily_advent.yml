@@ -2,10 +2,20 @@ name: Daily Advent Calendar Message
 
 on:
   schedule:
-    # Run every day at 03:00 UTC (06:00 Madagascar) - message will be sent between 06:00-08:45 Madagascar after random delay
+    # Morning message: 06:00 Madagascar (UTC+3).
     - cron: '0 3 * * *'
+    # Evening motivation: 16:30 Madagascar, daily from December 1 through 25.
+    - cron: '30 13 1-25 12 *'
   workflow_dispatch:
-    # Allow manual trigger from GitHub Actions UI
+    inputs:
+      message_slot:
+        description: Message to send
+        type: choice
+        options:
+          - morning
+          - evening
+        default: morning
+        required: true
 
 jobs:
   send-message:
@@ -36,6 +46,8 @@ jobs:
           CALENDAR_URL: ${{ secrets.CALENDAR_URL }}
           DRY_RUN: ${{ secrets.DRY_RUN }}
           HEADLESS: true
+          ALLOW_MULTI_MESSAGE: 'true'
+          MESSAGE_SLOT: ${{ github.event_name == 'workflow_dispatch' && inputs.message_slot || (github.event.schedule == '0 3 * * *' && 'morning' || 'evening') }}
         run: python main.py
       
       - name: Commit message history

@@ -7,7 +7,8 @@ Application Python complète qui génère un message quotidien personnalisé via
 - Génération automatique de messages personnalisés avec Google Gemini (gemini-2.0-flash-exp)
 - Navigation automatisée avec Playwright (Chromium)
 - Historique des messages pour éviter les répétitions
-- Exécution quotidienne automatique via GitHub Actions
+- Message du matin quotidien et message de motivation à 16 h 30 (heure de Madagascar) du 1er au 25 décembre
+- Le message du matin annonce l'heure exacte du message du soir
 - Mode dry-run pour tester sans envoyer de messages
 
 ## 📋 Prérequis
@@ -66,13 +67,17 @@ Application Python complète qui génère un message quotidien personnalisé via
 
 ## 🔧 Configuration GitHub Actions
 
+### Programmation des messages
+
+GitHub Actions demande l'envoi du message du matin à 06 h 00 et du message de motivation à 16 h 30, heure de Madagascar (UTC+3). Le second envoi est programmé du 1er au 25 décembre inclus. GitHub peut toutefois retarder le démarrage d'un workflow en période de forte charge.
+
+Le workflow active l'ajout de plusieurs messages à une case déjà remplie afin que les deux envois quotidiens restent possibles lorsque les cases libres sont épuisées. Un lancement manuel permet de choisir `morning` ou `evening`.
+
 ### Ajouter les secrets sur GitHub
 
-1. Allez dans votre dépôt GitHub
-2. Cliquez sur **Settings** > **Secrets and variables** > **Actions**
+1. Allez dans votre dépôt GitHub.
+2. Cliquez sur **Settings** > **Secrets and variables** > **Actions**.
 3. Cliquez sur **New repository secret** et ajoutez les secrets suivants :
-
-**Note sur le timing :** Le workflow se déclenche à 03h00 UTC (06h00 Madagascar) et ajoute un délai aléatoire (0h à 2h45), donc le message est envoyé entre 06h00 et 08h45 Madagascar.
 
    | Secret | Description | Exemple |
    |--------|-------------|---------|
@@ -94,7 +99,7 @@ Par défaut, configurez `DRY_RUN` à `true` pour tester sans envoyer de messages
 Une fois les tests réussis :
 
 1. Modifiez le secret `DRY_RUN` et passez-le à `false`
-2. Le workflow s'exécutera automatiquement tous les jours à 08h00 UTC
+2. Le message du matin sera programmé à 06 h 00 chaque jour ; le message du soir à 16 h 30 du 1er au 25 décembre
 3. Vous pouvez aussi le déclencher manuellement via **workflow_dispatch**
 
 ## 📁 Structure du projet
@@ -107,6 +112,8 @@ automation/
 ├── .github/
 │   └── workflows/
 │       └── daily_advent.yml     # Workflow GitHub Actions
+├── tests/
+│   └── test_messages.py         # Tests du format et du calendrier des messages
 └── README.md                    # Ce fichier
 ```
 
@@ -130,6 +137,7 @@ L'inspection de la page a révélé les sélecteurs suivants :
 | `DRY_RUN` | Non | `true` | Mode test sans envoi |
 | `HEADLESS` | Non | `true` | Navigateur sans affichage |
 | `ALLOW_MULTI_MESSAGE` | Non | `false` | Permettre d'ajouter un message sur une case déjà remplie |
+| `MESSAGE_SLOT` | Non | `morning` | Type de message à générer : `morning` ou `evening` |
 
 ## 📝 Notes importantes
 

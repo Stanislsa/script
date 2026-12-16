@@ -5,9 +5,8 @@ Generates personalized messages via Google Gemini and sends them to Advent with 
 import os
 import json
 import asyncio
-import random
 from datetime import datetime
-from pathlib import Path
+from zoneinfo import ZoneInfo
 from playwright.async_api import async_playwright
 from google import genai
 from google.genai import types
@@ -23,8 +22,14 @@ CALENDAR_URL = os.getenv("CALENDAR_URL", "https://adventwithfriends.cool/c/68sba
 DRY_RUN = os.getenv("DRY_RUN", "true").lower() == "true"
 HEADLESS = os.getenv("HEADLESS", "true").lower() == "true"
 ALLOW_MULTI_MESSAGE = os.getenv("ALLOW_MULTI_MESSAGE", "false").lower() == "true"
+MESSAGE_SLOT = os.getenv("MESSAGE_SLOT", "morning").lower()
 
 HISTORY_FILE = "messages_history.json"
+MAX_MESSAGE_LENGTH = 250
+MORNING_ANNOUNCEMENT = (
+    "On se retrouve à 16 h 30 (heure de Madagascar) pour ton deuxième "
+    "message, spécial motivation du soir !"
+)
 
 
 def load_history():
@@ -41,44 +46,75 @@ def save_history(history):
         json.dump(history, f, ensure_ascii=False, indent=2)
 
 
-def generate_message(history):
+def is_evening_announcement_day(now=None):
+    """Return whether the calendar has a scheduled evening message today."""
+    now = now or datetime.now(ZoneInfo("Indian/Antananarivo"))
+    return now.month == 12 and 1 <= now.day <= 25
+
+
+def format_message(message, message_slot, include_evening_announcement=False):
+    """Apply the message length limit and include the evening time in morning messages."""
+    message = message.strip().strip('"\'').strip()
+
+    if message_slot == "morning":
+        if not include_evening_announcement:
+            return message[:MAX_MESSAGE_LENGTH].rstrip()
+
+        available_length = MAX_MESSAGE_LENGTH - len(MORNING_ANNOUNCEMENT) - 1
+        message = message[:available_length].rstrip()
+        return f"{message} {MORNING_ANNOUNCEMENT}" if message else MORNING_ANNOUNCEMENT
+
+    if message_slot == "evening":
+        return message[:MAX_MESSAGE_LENGTH].rstrip()
+
+    raise ValueError(f"Unsupported MESSAGE_SLOT: {message_slot}")
+
+
+def generate_message(history, message_slot, include_evening_announcement=False):
     """
     Generate a personalized message for Khezia using Google Gemini.
-    Maximum 250 characters to respect site limit (280 chars).
+    Messages stay below 250 characters to respect the site's 280-character limit.
     """
     client = genai.Client(api_key=GEMINI_API_KEY)
-    
+
     # Build context from history to avoid repetition
     previous_messages = "\n".join([f"- {msg['text']}" for msg in history[-10:]])
 
-    prompt = f"""Écris un petit mot spontané, chaleureux et un peu drôle pour Khezia, à glisser dans un calendrier de l'Avent.
-L'idée est de lui décrocher un vrai sourire avec un ton vivant, naturel et jamais forcé, comme un message envoyé à quelqu'un qu'on apprécie.
+    if message_slot == "morning":
+        morning_limit = MAX_MESSAGE_LENGTH
+        reminder = ""
+        if include_evening_announcement:
+            morning_limit -= len(MORNING_ANNOUNCEMENT) + 1
+            reminder = "Le rappel de son deuxième message sera ajouté automatiquement."
+        prompt = f"""Écris un petit mot spontané, chaleureux et un peu drôle pour Khezia, à glisser dans un calendrier de l'Avent.
+Fais-lui commencer la journée avec le sourire. {reminder}
 
 Contraintes :
-- Maximum 250 caractères (à respecter strictement).
-- Français fluide, naturel et bien écrit, avec une tournure légère et vivante.
+- Maximum {morning_limit} caractères.
+- Français fluide, naturel et bien écrit.
 - Évite les clichés lourdement « IA » ou les blagues tirées par les cheveux.
-- Pas de guillemets autour du texte, pas d'introduction ni de conclusion.
-- Doit être vraiment différent de ce qui a déjà été écrit :
+- Pas de guillemets, d'introduction ni de conclusion.
+- Fais un message différent de ceux-ci :
 {previous_messages}
 
-Inspiration pour l'esprit (pas à copier) : "Juste pour me faire un sourire en jour j"
+Donne uniquement le message, rien d'autre."""
+        fallback = "Joyeux décembre Khezia ! 🎄✨"
+    elif message_slot == "evening":
+        prompt = f"""Écris un petit message de motivation du soir pour Khezia.
+Encourage-la chaleureusement à poursuivre sa journée et à être fière de ses efforts, avec un ton naturel et jamais forcé.
+
+Contraintes :
+- Maximum {MAX_MESSAGE_LENGTH} caractères.
+- Français fluide, naturel et bien écrit.
+- Évite les clichés lourdement « IA ».
+- Pas de guillemets, d'introduction ni de conclusion.
+- Fais un message différent de ceux-ci :
+{previous_messages}
 
 Donne uniquement le message, rien d'autre."""
-    
-#     prompt = f"""Génère un message court, chaleureux, original et drôle pour Khezia dans le cadre d'un calendrier de l'Avent.
-# Le but est de la faire sourire avec des phrases ou des mots amusants.
-# Le message doit être:
-# - Maximum 250 caractères (strict)
-# - Sans guillemets ni texte d'introduction
-# - Drôle, léger et souriant - quelque chose qui lui fera sourire
-# - Chaleureux, drôle ou touchant
-# - Unique et différent de ces messages précédents:
-# {previous_messages}
-
-# Exemple du style attendu: "Juste pour me faire un sourire en jour j"
-
-# Réponds UNIQUEMENT avec le message, sans autre texte."""
+        fallback = "La journée n'est pas finie : un petit pas de plus, et tu peux être fière de toi ! 💪"
+    else:
+        raise ValueError(f"Unsupported MESSAGE_SLOT: {message_slot}")
 
     try:
         response = client.models.generate_content(
@@ -87,20 +123,12 @@ Donne uniquement le message, rien d'autre."""
                 parts=[types.Part(text=prompt)],
             ),
         )
-        message = response.text.strip()
-        
-        # Remove quotes if present
-        message = message.strip('"\'').strip()
-        
-        # Ensure length limit
-        if len(message) > 250:
-            message = message[:250]
-        
-        return message
+        message = (response.text or "").strip() or fallback
     except Exception as e:
         print(f"Error generating message: {e}")
-        # Fallback message
-        return "Joyeux décembre Khezia ! 🎄✨"
+        message = fallback
+
+    return format_message(message, message_slot, include_evening_announcement)
 
 
 async def fill_calendar(message, sender_name):
@@ -221,42 +249,44 @@ async def main():
     print(f"DRY_RUN: {DRY_RUN}")
     print(f"HEADLESS: {HEADLESS}")
     print(f"ALLOW_MULTI_MESSAGE: {ALLOW_MULTI_MESSAGE}")
+    print(f"MESSAGE_SLOT: {MESSAGE_SLOT}")
     print("=" * 50)
     
+    if MESSAGE_SLOT not in {"morning", "evening"}:
+        print(f"ERROR: Unsupported MESSAGE_SLOT: {MESSAGE_SLOT}")
+        return
+
     # Validate API key
     if not GEMINI_API_KEY:
         print("ERROR: GEMINI_API_KEY environment variable not set")
         return
     
+    local_now = datetime.now(ZoneInfo("Indian/Antananarivo"))
+    include_evening_announcement = (
+        MESSAGE_SLOT == "morning"
+        and is_evening_announcement_day(local_now)
+    )
+
     # Load history
     history = load_history()
     print(f"Loaded {len(history)} previous messages from history")
     
     # Generate message
-    print("Generating message with Gemini...")
-    message = generate_message(history)
+    print(f"Generating {MESSAGE_SLOT} message with Gemini...")
+    message = generate_message(history, MESSAGE_SLOT, include_evening_announcement)
     print(f"Generated message: {message}")
     print(f"Message length: {len(message)} characters")
-    
-    # Add random delay for human-like timing (between 0h and 2h45)
-    if not DRY_RUN:
-        delay_minutes = random.randint(0, 165)  # 0h (0min) to 2h45 (165min)
-        delay_seconds = delay_minutes * 60
-        print(f"Adding random delay of {delay_minutes} minutes ({delay_seconds} seconds) for human-like timing...")
-        await asyncio.sleep(delay_seconds)
-        print("Delay complete, proceeding with message sending...")
-    else:
-        print("DRY_RUN mode: skipping random delay")
-    
+
     # Fill calendar
     success = await fill_calendar(message, SENDER_NAME)
     
     if success:
         # Save to history
         history.append({
-            "date": datetime.now().isoformat(),
+            "date": local_now.isoformat(),
             "text": message,
-            "sender": SENDER_NAME
+            "sender": SENDER_NAME,
+            "slot": MESSAGE_SLOT
         })
         save_history(history)
         print("Message saved to history")
