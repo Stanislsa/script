@@ -1,0 +1,3 @@
+
+Empty boxes found: 12
+Filled boxes found: 13
