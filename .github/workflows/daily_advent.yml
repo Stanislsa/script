@@ -2,10 +2,10 @@ name: Daily Advent Calendar Message
 
 on:
   schedule:
-    # Morning message: 06:00 Madagascar (UTC+3).
-    - cron: '0 3 * * *'
-    # Evening motivation: 16:30 Madagascar, daily from December 1 through 25.
-    - cron: '30 13 1-25 12 *'
+    # Morning message: 07:00 Madagascar (UTC+3) = 04:00 UTC
+    - cron: '0 4 * * *'
+    # Evening motivation: 18:00 Madagascar (UTC+3) = 15:00 UTC, daily from December 1 through 25
+    - cron: '0 15 1-25 12 *'
   workflow_dispatch:
     inputs:
       message_slot:
@@ -49,8 +49,13 @@ jobs:
           CALENDAR_URL: ${{ secrets.CALENDAR_URL }}
           DRY_RUN: ${{ secrets.DRY_RUN }}
           HEADLESS: true
-          ALLOW_MULTI_MESSAGE: 'true'
-          MESSAGE_SLOT: ${{ github.event_name == 'workflow_dispatch' && inputs.message_slot || (github.event.schedule == '0 3 * * *' && 'morning' || 'evening') }}
+          ALLOW_MULTI_MESSAGE: ${{ secrets.ALLOW_MULTI_MESSAGE }}
+          MESSAGE_SLOT: ${{ github.event_name == 'workflow_dispatch' && inputs.message_slot || (github.event.schedule == '0 4 * * *' && 'morning' || 'evening') }}
+          TIMEZONE: ${{ secrets.TIMEZONE || 'Indian/Antananarivo' }}
+          MORNING_WINDOW_START: ${{ secrets.MORNING_WINDOW_START || '07:00' }}
+          MORNING_WINDOW_END: ${{ secrets.MORNING_WINDOW_END || '08:00' }}
+          EVENING_WINDOW_START: ${{ secrets.EVENING_WINDOW_START || '18:00' }}
+          EVENING_WINDOW_END: ${{ secrets.EVENING_WINDOW_END || '18:30' }}
         run: python main.py
       
       - name: Commit message history
