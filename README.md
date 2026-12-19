@@ -4,10 +4,10 @@ Application Python complète qui génère un message quotidien personnalisé via
 
 ## 🎯 Fonctionnalités
 
-- Génération automatique de messages personnalisés avec Google Gemini (gemini-2.0-flash-exp)
+- Génération automatique de messages personnalisés avec Google Gemini
 - Navigation automatisée avec Playwright (Chromium)
 - Historique des messages pour éviter les répétitions
-- Message du matin quotidien et message de motivation à 16 h 30 (heure de Madagascar) du 1er au 25 décembre
+- Message du matin quotidien à 07 h 00 (heure de Madagascar) et message de motivation à 18 h 00 du 1er au 25 décembre
 - Le message du matin annonce l'heure exacte du message du soir
 - Mode dry-run pour tester sans envoyer de messages
 
@@ -69,7 +69,7 @@ Application Python complète qui génère un message quotidien personnalisé via
 
 ### Programmation des messages
 
-GitHub Actions demande l'envoi du message du matin à 06 h 00 et du message de motivation à 16 h 30, heure de Madagascar (UTC+3). Le second envoi est programmé du 1er au 25 décembre inclus. GitHub peut toutefois retarder le démarrage d'un workflow en période de forte charge.
+GitHub Actions demande l'envoi du message du matin à 07 h 00 et du message de motivation à 18 h 00, heure de Madagascar (UTC+3). Le second envoi est programmé du 1er au 25 décembre inclus. GitHub peut toutefois retarder le démarrage d'un workflow en période de forte charge ; dans ce cas, l'envoi est tout de même effectué une fois pour le créneau du matin ou du soir, tandis que l'historique bloque les doublons.
 
 Le workflow active l'ajout de plusieurs messages à une case déjà remplie afin que les deux envois quotidiens restent possibles lorsque les cases libres sont épuisées. Un lancement manuel permet de choisir `morning` ou `evening`.
 
@@ -99,7 +99,7 @@ Par défaut, configurez `DRY_RUN` à `true` pour tester sans envoyer de messages
 Une fois les tests réussis :
 
 1. Modifiez le secret `DRY_RUN` et passez-le à `false`
-2. Le message du matin sera programmé à 06 h 00 chaque jour ; le message du soir à 16 h 30 du 1er au 25 décembre
+2. Le message du matin sera programmé à 07 h 00 chaque jour ; le message du soir à 18 h 00 du 1er au 25 décembre
 3. Vous pouvez aussi le déclencher manuellement via **workflow_dispatch**
 
 ## 📁 Structure du projet

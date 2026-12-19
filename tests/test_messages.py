@@ -141,6 +141,14 @@ class ConcurrentExecutionTests(unittest.TestCase):
         # Different slot should not be detected as duplicate
         self.assertFalse(has_message_for_slot_today(history, "evening", now))
 
+    def test_failed_attempt_does_not_block_retry(self):
+        timezone = ZoneInfo("Indian/Antananarivo")
+        now = datetime(2026, 12, 17, 10, 0, tzinfo=timezone)
+        history = [
+            {"date": "2026-12-17T07:30:00+03:00", "text": "Morning message", "slot": "morning", "status": "failed"}
+        ]
+        self.assertFalse(has_message_for_slot_today(history, "morning", now))
+
 
 class MessageCoherenceTests(unittest.TestCase):
     def test_morning_message_outside_evening_period_no_announcement(self):

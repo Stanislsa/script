@@ -20,6 +20,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: daily-advent-message
+  cancel-in-progress: false
+
 jobs:
   send-message:
     runs-on: ubuntu-latest
@@ -68,7 +72,18 @@ jobs:
       
       - name: Push changes
         if: always()
-        uses: ad-m/github-push-action@master
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          branch: main
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          for attempt in 1 2 3 4 5; do
+            git rebase --abort >/dev/null 2>&1 || true
+            if git fetch origin main &&
+               git rebase origin/main &&
+               git push origin main; then
+              exit 0
+            fi
+            git rebase --abort >/dev/null 2>&1 || true
+            sleep 10
+          done
+          echo "Failed to push message history after 5 attempts"
+          exit 1

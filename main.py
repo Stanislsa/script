@@ -89,7 +89,12 @@ def has_message_for_slot_today(history, message_slot, now):
     today_str = now.strftime('%Y-%m-%d')
     for msg in history:
         msg_date = datetime.fromisoformat(msg.get('date', ''))
-        if msg_date.strftime('%Y-%m-%d') == today_str and msg.get('slot') == message_slot:
+        status = msg.get('status')
+        if (
+            msg_date.strftime('%Y-%m-%d') == today_str
+            and msg.get('slot') == message_slot
+            and status in (None, 'sent')
+        ):
             return True
     return False
 
@@ -423,15 +428,10 @@ async def main():
         return
     
     # Check if current time is within the configured time window
-    if is_past_time_window(local_now, MESSAGE_SLOT):
-        print(f"WARNING: Current time is past the configured time window ({get_time_window_str(MESSAGE_SLOT)})")
-        print("Skipping message to avoid sending outdated content.")
-        return
-    
     if not is_within_time_window(local_now, MESSAGE_SLOT):
         print(f"WARNING: Current time is not within the configured time window ({get_time_window_str(MESSAGE_SLOT)})")
         print(f"Current time: {local_now.strftime('%H:%M')}, Window: {get_time_window_str(MESSAGE_SLOT)}")
-        print("Proceeding anyway (GitHub Actions may have slight delays)...")
+        print("Proceeding anyway because GitHub Actions may start late...")
     
     include_evening_announcement = (
         MESSAGE_SLOT == "morning"
