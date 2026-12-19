@@ -62,5 +62,15 @@
     "text": "Tu as déjà fait le plus dur aujourd'hui, Khezia. Sois fière de tout ce que tu as accompli jusqu'ici ! Encore un petit élan pour terminer ta journée l'esprit léger, tu t'en sors formidablement bien.",
     "sender": "Ami secret",
     "slot": "evening"
+  },
+  {
+    "date": "2026-12-19T21:59:23.530065+03:00",
+    "text": "Courage pour la fin de journée, Khezia ! Sois fière de ce que tu as accompli aujourd'hui.",
+    "sender": "Ami secret",
+    "slot": "evening",
+    "scheduled_time": "2026-12-19T18:15:00+03:00",
+    "actual_sent_time": "2026-12-19T21:59:23.530065+03:00",
+    "status": "sent",
+    "execution_id": "2d5e07f7-2295-440f-80cd-300d21b480c2"
   }
 ]
