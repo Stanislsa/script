@@ -82,5 +82,15 @@
     "actual_sent_time": "2026-12-20T12:56:38.534723+03:00",
     "status": "sent",
     "execution_id": "2cb01728-8ade-45e9-93ed-a33b08eb249a"
+  },
+  {
+    "date": "2026-12-20T22:00:00.663398+03:00",
+    "text": "Chose promise, chose due ! Range tout, Khezia, ta journée est bouclée. Mets-toi en mode plaid, chocolat chaud et zéro prise de tête. Repose-toi bien, tu as amplement mérité cette petite soirée cocooning ! ✨",
+    "sender": "Ami secret",
+    "slot": "evening",
+    "scheduled_time": "2026-12-20T18:15:00+03:00",
+    "actual_sent_time": "2026-12-20T22:00:00.663398+03:00",
+    "status": "sent",
+    "execution_id": "44b45522-bfa3-49cb-81a8-22958f97bd8d"
   }
 ]
