@@ -72,5 +72,15 @@
     "actual_sent_time": "2026-12-19T21:59:23.530065+03:00",
     "status": "sent",
     "execution_id": "2d5e07f7-2295-440f-80cd-300d21b480c2"
+  },
+  {
+    "date": "2026-12-20T12:56:38.534723+03:00",
+    "text": "Jour 20 Khezia ! Plus que 4 dodos avant Noël, tiens bon. Passe une super matinée et garde un œil ouvert ce soir entre 18:00 et 18:30 : tu auras droit à un deuxième petit mot. Essaie de ne pas trop trépigner d’ici là !",
+    "sender": "Ami secret",
+    "slot": "morning",
+    "scheduled_time": "2026-12-20T07:00:00+03:00",
+    "actual_sent_time": "2026-12-20T12:56:38.534723+03:00",
+    "status": "sent",
+    "execution_id": "2cb01728-8ade-45e9-93ed-a33b08eb249a"
   }
 ]
