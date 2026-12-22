@@ -112,5 +112,15 @@
     "actual_sent_time": "2026-12-22T01:21:24.273798+03:00",
     "status": "sent",
     "execution_id": "b25dac71-d777-4f16-9552-15b8a8c44640"
+  },
+  {
+    "date": "2026-12-22T14:01:14.061185+03:00",
+    "text": "Bonne journée Khezia ! On se retrouve ce soir entre 18:00-18:30 pour un petit message de motivation.",
+    "sender": "Ami secret",
+    "slot": "morning",
+    "scheduled_time": "2026-12-22T07:00:00+03:00",
+    "actual_sent_time": "2026-12-22T14:01:14.061185+03:00",
+    "status": "sent",
+    "execution_id": "c828ec62-4201-4f55-a7c1-af8cc2e0204f"
   }
 ]
