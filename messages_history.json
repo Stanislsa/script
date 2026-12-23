@@ -132,5 +132,15 @@
     "actual_sent_time": "2026-12-23T14:12:42.956544+03:00",
     "status": "sent",
     "execution_id": "639c95b8-ccfd-406a-83d8-25f10711deec"
+  },
+  {
+    "date": "2026-12-23T23:24:26.038163+03:00",
+    "text": "Courage pour la fin de journée, Khezia ! Sois fière de ce que tu as accompli aujourd'hui.",
+    "sender": "Ami secret",
+    "slot": "evening",
+    "scheduled_time": "2026-12-23T18:15:00+03:00",
+    "actual_sent_time": "2026-12-23T23:24:26.038163+03:00",
+    "status": "sent",
+    "execution_id": "ea97137c-e461-48eb-8481-e05ccdae83d6"
   }
 ]
