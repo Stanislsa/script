@@ -162,5 +162,15 @@
     "actual_sent_time": "2026-12-24T23:26:31.155221+03:00",
     "status": "failed",
     "execution_id": "c84c8fbb-6700-4956-a3c8-21893f62d9f2"
+  },
+  {
+    "date": "2026-12-25T14:21:34.335228+03:00",
+    "text": "Joyeux Noël Khezia ! Avoue, t'as déjà attaqué les chocolats ? Profite à fond de ta journée avec tes proches. Reste dans le coin entre 18:00 et 18:30, je te prépare un dernier petit mot pour bien clôturer tout ça !",
+    "sender": "Ami secret",
+    "slot": "morning",
+    "scheduled_time": "2026-12-25T07:00:00+03:00",
+    "actual_sent_time": "2026-12-25T14:21:34.335228+03:00",
+    "status": "sent",
+    "execution_id": "8a320175-0f47-4850-8033-362f47c1b786"
   }
 ]
