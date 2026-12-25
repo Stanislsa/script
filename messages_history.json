@@ -172,5 +172,15 @@
     "actual_sent_time": "2026-12-25T14:21:34.335228+03:00",
     "status": "sent",
     "execution_id": "8a320175-0f47-4850-8033-362f47c1b786"
+  },
+  {
+    "date": "2026-12-25T23:23:22.983605+03:00",
+    "text": "Et voilà Khezia, la toute dernière case ! J'espère que ta journée a été aussi douce que magique. Termine ce 25 décembre l'estomac bien plein et le cœur léger. C'était un vrai bonheur de t'accompagner ce mois-ci. Prends bien soin de toi !",
+    "sender": "Ami secret",
+    "slot": "evening",
+    "scheduled_time": "2026-12-25T18:15:00+03:00",
+    "actual_sent_time": "2026-12-25T23:23:22.983605+03:00",
+    "status": "failed",
+    "execution_id": "86dd7cc9-80ea-48d2-b022-e9422586b0bd"
   }
 ]
